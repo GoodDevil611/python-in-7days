@@ -1,53 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>Day 2</title>
-<style>
-body{background:#0f172a;color:white;font-family:Arial}
-.container{max-width:800px;margin:auto;padding:20px}
-.card{background:#1e293b;padding:20px;margin:20px 0;border-radius:10px}
-.code{background:black;color:#00ffcc;padding:10px;border-radius:8px;font-family:monospace}
-button{padding:10px;background:#00ffcc;border:none;border-radius:8px}
-</style>
-</head>
-<body>
-<div class="container">
-<h1>📦 Day 2 - Variables</h1>
-
-<div class="card">
-<p>Variables store data.</p>
-</div>
-
-<div class="card">
-<div class="code">
-name = "Alex"<br>
-print(name)
-</div>
-</div>
-
-<div class="card">
-<p>name stores text.</p>
-</div>
-
-<div class="card">
-<h2>Task</h2>
-<p>Store your favorite game and print it.</p>
-<button onclick="alert('Good job 😎')">Done</button>
-<button onclick="finishDay()">✅ Complete Day</button>
-</div>
-
-<button onclick="window.location='index.html'">Back</button>
-</div>
-<script>
-function finishDay(){
-    let day = window.location.pathname.match(/day(\d+)/)[1];
-
-    localStorage.setItem("completed" + day, "yes");
-
-    alert("🎉 Day " + day + " Completed!");
-
-    window.location = "index.html";
-}
-</script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18"><title>Day 2: Variables & Data Types | Python in 7</title><style>:root{--bg:#090d18;--panel:#111a2b;--line:#263650;--text:#edf5ff;--muted:#a5b5ca;--cyan:#36f5d0;--blue:#65bfff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0 0,#12334a,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,Segoe UI,Arial,sans-serif;line-height:1.65}.wrap{width:min(850px,100% - 30px);margin:auto}.top{padding:18px 0;display:flex;justify-content:space-between}.top a{color:var(--cyan);text-decoration:none;font-weight:800}.muted{color:var(--muted)}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.12;margin:8px 0}h1 span{color:var(--cyan)}.card{background:linear-gradient(145deg,#142137,#0f1727);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.card h2{margin:0 0 8px}.card p{color:#c3d0e1}.card pre,textarea{background:#070b13;border:1px solid #24354b;border-radius:10px;padding:14px;overflow:auto;color:var(--cyan);font:.92rem/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap}.output{background:#0c1524;border-radius:10px;padding:10px 14px;color:var(--muted);font-size:.85rem}.output pre{border:0;padding:4px;margin:0;color:#d7e6f7}.btn{border:0;border-radius:10px;background:linear-gradient(90deg,var(--cyan),var(--blue));padding:12px 16px;font-weight:900;color:#06121a;cursor:pointer}.btn:disabled{opacity:.5}textarea{width:100%;min-height:165px;resize:vertical;color:#dffdf7}fieldset{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:14px}legend{font-weight:800}label{display:block;padding:6px;color:#c4d1e2}.feedback{color:#ffd166;font-weight:700}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar a{color:var(--cyan)}.foot{text-align:center;padding:30px;color:var(--muted);font-size:.85rem}</style></head><body><div class="wrap"><nav class="top"><a href="index.html">← PYTHON / 7</a><span class="muted">DAY 2 OF 7</span></nav><header><div class="muted">📦 · BEGINNER COURSE</div><h1>Day 2: <span>Variables & Data Types</span></h1><p class="muted">A variable is a name that refers to a value. Variables let you store information and reuse it later. Choose clear names that describe the data.</p></header><article class="card"><h2>1. Create variables</h2><p>Use = to assign a value. The variable on the left stores the value on the right.</p><pre>player_name = 'Nova'
+score = 120
+print(player_name)
+print(score)</pre><div class="output"><b>Expected output</b><pre>Nova
+120</pre></div></article><article class="card"><h2>2. Four common types</h2><p>str stores text, int stores whole numbers, float stores decimals, and bool stores True or False.</p><pre>name = 'Ari'       # str
+lives = 3           # int
+speed = 4.5         # float
+playing = True      # bool
+print(type(speed))</pre><div class="output"><b>Expected output</b><pre>&lt;class 'float'&gt;</pre></div></article><article class="card"><h2>3. Update a variable</h2><p>You can update a value and combine strings. Convert a number to text with str() before joining it to text.</p><pre>score = 10
+score = score + 5
+print('Score: ' + str(score))</pre><div class="output"><b>Expected output</b><pre>Score: 15</pre></div></article><section class="card"><h2>🧪 Try Python in your browser</h2><p class="muted">Edit the code and press Run. The first run downloads the Python runtime and may take a moment. Code runs in your browser.</p><textarea id="code" spellcheck="false">player_name = 'Nova'
+score = 120
+print(player_name)
+print(score)</textarea><p><button class="btn" id="run">▶ Run code</button> <span class="muted" id="status">Python loads when you run code.</span></p><pre id="output" class="output">Output appears here.</pre></section><section class="card"><h2>🎯 Your coding challenge</h2><p>Create variables for a game title, your score and whether the game is running. Print all three.</p><p class="muted">Try solving it in the playground above or in Python on your computer.</p></section><section class="card"><h2>🧠 Quick knowledge check</h2><p class="muted">Answer all three questions. You need at least 2 correct to pass.</p><fieldset><legend>1. Which value is an integer?</legend><label><input type="radio" name="q0" value="a"> 3.14</label><label><input type="radio" name="q0" value="b"> 'hello'</label><label><input type="radio" name="q0" value="c"> 42</label></fieldset><fieldset><legend>2. What type is True?</legend><label><input type="radio" name="q1" value="a"> bool</label><label><input type="radio" name="q1" value="b"> str</label><label><input type="radio" name="q1" value="c"> float</label></fieldset><fieldset><legend>3. Which operator assigns a value?</legend><label><input type="radio" name="q2" value="a"> ==</label><label><input type="radio" name="q2" value="b"> =</label><label><input type="radio" name="q2" value="c"> !=</label></fieldset><button class="btn" id="check">Check my answers</button><p id="feedback" class="feedback" aria-live="polite"></p><button class="btn" id="complete" style="display:none">✅ Complete Day 2</button></section><div class="toolbar"><a href="index.html">Back to course</a> · <a href="day3.html">Next lesson →</a></div><footer class="foot">Keep experimenting. Errors are part of learning. 🚀</footer></div><script>const answers=["c","a","b"];document.getElementById("check").onclick=function(){let score=0;answers.forEach((a,i)=>{let v=document.querySelector('input[name="q'+i+'"]:checked');if(v&&v.value===a)score++});document.getElementById("feedback").textContent="You scored "+score+"/3. "+(score>=2?"Great work! Lesson passed.":"Review the examples and try again.");document.getElementById("complete").style.display=score>=2?"inline-block":"none"};document.getElementById("complete").onclick=function(){localStorage.setItem("completed2","yes");let today=new Date().toISOString().slice(0,10),prev=localStorage.getItem("py7_last_date"),streak=Number(localStorage.getItem("py7_streak")||0);if(prev!==today){let yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);streak=prev===yesterday?streak+1:1;localStorage.setItem("py7_streak",streak);localStorage.setItem("py7_last_date",today)}alert("Day 2 completed! +100 XP. Progress saved on this device.");location.href="index.html"};let pyPromise;document.getElementById("run").onclick=async function(){let b=this,o=document.getElementById("output"),s=document.getElementById("status");b.disabled=true;try{if(!pyPromise){s.textContent="Loading Python runtime…";pyPromise=loadPyodide()}let py=await pyPromise,log="";py.setStdout({batched:x=>log+=x+"\n"});py.setStderr({batched:x=>log+=x+"\n"});await py.runPythonAsync(document.getElementById("code").value);o.textContent=log.trimEnd()||"(No output)";s.textContent="Finished successfully."}catch(e){o.textContent=String(e);s.textContent="Check the error and try again."}finally{b.disabled=false}};</script><script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script></body></html>
