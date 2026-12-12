@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Free online Python compiler. Write, run and practise Python in your browser.">
+<title>Online Python Compiler | Python in 7</title>
+<style>
+:root{--bg:#080d18;--panel:#111c2e;--line:#293b56;--text:#edf5ff;--muted:#a7b8cf;--cyan:#42f5d3;--blue:#68baff;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 5% 0%,#12344a,transparent 40%),radial-gradient(ellipse at 100% 20%,#211c49,transparent 35%),var(--bg);color:var(--text);font:16px/1.65 system-ui,Segoe UI,Arial,sans-serif}
+.wrap{width:min(1050px,calc(100% - 28px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}.top a{color:var(--cyan);text-decoration:none;font-weight:900}.muted,.top span{color:var(--muted)}.hero{padding:25px 0}.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:900;letter-spacing:1.8px}h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.1;margin:8px 0}h1 span{color:var(--cyan)}
+.panel{background:linear-gradient(145deg,#142238,#0e1727);border:1px solid var(--line);border-radius:17px;padding:clamp(15px,3vw,23px);margin:16px 0}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}.btn{border:1px solid #35506c;border-radius:10px;background:#17283d;color:var(--text);padding:10px 14px;font-weight:800;cursor:pointer}.btn.primary{border:0;background:linear-gradient(90deg,var(--cyan),var(--blue));color:#06121a}.btn:disabled{opacity:.5;cursor:wait}.editor{width:100%;min-height:330px;resize:vertical;background:#060a12;border:1px solid #2a405c;border-radius:12px;padding:17px;color:#dffdf7;font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;white-space:pre;overflow:auto;outline:none}.editor:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #42f5d322}.output{min-height:130px;max-height:420px;overflow:auto;background:#060a12;border:1px solid #293b56;border-radius:12px;padding:15px;color:#e3f0ff;font:14px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.status{font-size:.9rem;color:var(--muted)}.status.ready{color:var(--cyan)}.status.error{color:#ff9b9b}.tip{border-left:3px solid var(--cyan);padding:10px 13px;background:#0a1926;border-radius:0 10px 10px 0;color:#cbd9e9}.examples{display:flex;flex-wrap:wrap;gap:8px}.examples button{font-size:.86rem}.foot{text-align:center;padding:30px;color:var(--muted);font-size:.9rem}
+@media(max-width:560px){.top{font-size:.85rem}.btn{flex:1}.editor{min-height:280px;font-size:13px}.toolbar .btn{min-width:42%}}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="top"><a href="index.html">← PYTHON / 7</a><span>ONLINE COMPILER · FREE PRACTICE</span></nav>
+<header class="hero"><div class="eyebrow">⌨️ WRITE · RUN · EXPERIMENT</div><h1>Online Python <span>Compiler</span></h1><p class="muted">Write real Python code, run it in your browser, and see the output instantly. No Python installation required.</p></header>
+<section class="panel">
+<h2>🧪 Python code editor</h2><p class="muted">Write your code in the editor. Press Run to execute it. Your code runs locally in your browser using Pyodide.</p>
+<div class="toolbar"><button class="btn primary" id="run">▶ Run code</button><button class="btn" id="clear">Clear output</button><button class="btn" id="reset">Reset code</button><button class="btn" id="save">Save code</button></div>
+<textarea class="editor" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"># Welcome to the Python in 7 online compiler!
+name = "Python learner"
+print("Hello,", name)
+
+for number in range(1, 6):
+    print("Number:", number)</textarea>
+<div class="toolbar"><span class="status" id="status" aria-live="polite">Python runtime will load when you first run your code.</span></div>
+<h3>Output</h3><pre class="output" id="output">Your program's output will appear here.</pre>
+</section>
+<section class="panel"><h2>⚡ Try an example</h2><p class="muted">Choose an example to load it into the editor. You can edit it before running.</p>
+<div class="examples">
+<button class="btn" data-example="hello">Hello World</button><button class="btn" data-example="calculator">Calculator</button><button class="btn" data-example="condition">If / Else</button><button class="btn" data-example="loops">Loops</button><button class="btn" data-example="function">Functions</button><button class="btn" data-example="list">Lists</button><button class="btn" data-example="input">User input</button>
+</div></section>
+<section class="panel"><h2>💡 How to use the compiler</h2>
+<ol class="muted"><li>Type Python code in the editor or load an example.</li><li>Click <b>Run code</b> and wait for the program to finish.</li><li>Read the output or error message below the editor.</li><li>Change the code and run it again. Experimenting is how you learn!</li></ol>
+<div class="tip"><b>About input():</b> When your code uses <code>input()</code>, the compiler will show a browser prompt for each input line. Enter your answer there and press OK.</div>
+<p class="muted">The first run downloads the Python runtime, so it may take a little longer. An internet connection is needed for that first load. Your program executes in your browser; it is not uploaded to a Python server.</p>
+</section>
+<div class="toolbar"><a href="index.html" style="color:var(--cyan);font-weight:800;text-decoration:none">← Back to course home</a></div>
+<footer class="foot">Made for curious Python learners. Keep coding. 🚀</footer>
+</div>
+<script>
+const starter = document.getElementById("code").value;
+const examples = {
+hello: '# Your first Python program\nprint("Hello, world!")\nprint("I am learning Python!")',
+calculator: '# A simple calculator\na = 24\nb = 6\nprint("Addition:", a + b)\nprint("Subtraction:", a - b)\nprint("Multiplication:", a * b)\nprint("Division:", a / b)',
+condition: 'marks = 82\nif marks >= 90:\n    print("Grade A")\nelif marks >= 75:\n    print("Grade B")\nelse:\n    print("Keep practising!")',
+loops: '# Print numbers 1 to 5\nfor number in range(1, 6):\n    print(number)\n\n# Count down with a while loop\ncount = 3\nwhile count > 0:\n    print("Countdown:", count)\n    count -= 1',
+function: 'def greet(name):\n    return "Hello, " + name + "!"\n\nmessage = greet("Nova")\nprint(message)',
+list: 'games = ["Chess", "Roblox", "Minecraft"]\nprint("First game:", games[0])\ngames.append("Python game")\nfor game in games:\n    print(game)',
+input: 'name = input("What is your name? ")\nprint("Welcome,", name)\nage = int(input("How old are you? "))\nprint("Next year you will be", age + 1)'
+};
+let pyodidePromise;
+const code = document.getElementById("code"), output = document.getElementById("output"), status = document.getElementById("status"), runButton = document.getElementById("run");
+document.querySelectorAll("[data-example]").forEach(button => button.addEventListener("click", () => {code.value=examples[button.dataset.example];output.textContent="Example loaded. Press Run code to execute it.";status.textContent="Example ready.";status.className="status ready";}));
+document.getElementById("clear").onclick=()=>{output.textContent="Output cleared.";};
+document.getElementById("reset").onclick=()=>{code.value=starter;output.textContent="Starter code restored. Press Run code.";status.textContent="Ready.";status.className="status ready";};
+document.getElementById("save").onclick=()=>{try{localStorage.setItem("py7_compiler_code",code.value);status.textContent="Code saved on this device.";status.className="status ready";}catch(e){status.textContent="Could not save code in this browser.";status.className="status error";}};
+try{const saved=localStorage.getItem("py7_compiler_code");if(saved)code.value=saved;}catch(e){}
+runButton.onclick=async()=>{
+ runButton.disabled=true;output.textContent="";status.textContent="Loading Python runtime…";status.className="status";
+ try{
+  if(!pyodidePromise)pyodidePromise=loadPyodide();
+  const py=await pyodidePromise;let log="";
+  py.setStdout({batched:chunk=>{log+=chunk+"\n";}});
+  py.setStderr({batched:chunk=>{log+=chunk+"\n";}});
+  let inputBuffer=[];
+  py.setStdin({stdin:()=>{
+   if(inputBuffer.length===0){
+    const line=window.prompt("Python input() — enter one line:");
+    if(line===null)return -1;
+    inputBuffer=(line+"\n").split("").map(char=>char.charCodeAt(0));
+   }
+   return inputBuffer.shift();
+  }});
+  await py.runPythonAsync(code.value);
+  output.textContent=log.trimEnd()||"(Program finished with no printed output)";
+  status.textContent="✓ Program finished successfully.";status.className="status ready";
+ }catch(error){output.textContent=String(error);status.textContent="Python reported an error. Check the message in the output.";status.className="status error";}
+ finally{runButton.disabled=false;}
+};
+</script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+</body></html>
