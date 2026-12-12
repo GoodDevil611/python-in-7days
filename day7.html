@@ -1,19 +1,86 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18"><title>Day 7: Mini Project: Number Challenge | Python in 7</title><style>:root{--bg:#090d18;--panel:#111a2b;--line:#263650;--text:#edf5ff;--muted:#a5b5ca;--cyan:#36f5d0;--blue:#65bfff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0 0,#12334a,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,Segoe UI,Arial,sans-serif;line-height:1.65}.wrap{width:min(850px,100% - 30px);margin:auto}.top{padding:18px 0;display:flex;justify-content:space-between}.top a{color:var(--cyan);text-decoration:none;font-weight:800}.muted{color:var(--muted)}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.12;margin:8px 0}h1 span{color:var(--cyan)}.card{background:linear-gradient(145deg,#142137,#0f1727);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.card h2{margin:0 0 8px}.card p{color:#c3d0e1}.card pre,textarea{background:#070b13;border:1px solid #24354b;border-radius:10px;padding:14px;overflow:auto;color:var(--cyan);font:.92rem/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap}.output{background:#0c1524;border-radius:10px;padding:10px 14px;color:var(--muted);font-size:.85rem}.output pre{border:0;padding:4px;margin:0;color:#d7e6f7}.btn{border:0;border-radius:10px;background:linear-gradient(90deg,var(--cyan),var(--blue));padding:12px 16px;font-weight:900;color:#06121a;cursor:pointer}.btn:disabled{opacity:.5}textarea{width:100%;min-height:165px;resize:vertical;color:#dffdf7}fieldset{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:14px}legend{font-weight:800}label{display:block;padding:6px;color:#c4d1e2}.feedback{color:#ffd166;font-weight:700}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar a{color:var(--cyan)}.foot{text-align:center;padding:30px;color:var(--muted);font-size:.85rem}</style></head><body><div class="wrap"><nav class="top"><a href="index.html">← PYTHON / 7</a><span class="muted">DAY 7 OF 7</span></nav><header><div class="muted">🏁 · BEGINNER COURSE</div><h1>Day 7: <span>Mini Project: Number Challenge</span></h1><p class="muted">Combine variables, input, type conversion, conditions, loops and functions in a small guessing challenge. This guided example uses a fixed secret number so you can predict the result.</p></header><article class="card"><h2>1. Plan the program</h2><p>Store a secret number and a limited number of attempts.</p><pre>secret = 7
-attempts = 3
-print('Guess the number from 1 to 10')</pre><div class="output"><b>Expected output</b><pre>Guess the number from 1 to 10</pre></div></article><article class="card"><h2>2. Check a guess</h2><p>Convert the user's input to an integer. Compare it with the secret number and give a hint.</p><pre>secret = 7
-guess = 5
-if guess == secret:
-    print('Correct!')
-elif guess &lt; secret:
-    print('Too low')
-else:
-    print('Too high')</pre><div class="output"><b>Expected output</b><pre>Too low</pre></div></article><article class="card"><h2>3. Organize with a function</h2><p>A function keeps game logic organized. Try changing the secret number and adding a score or replay option.</p><pre>def check_guess(guess, secret):
-    if guess == secret:
-        return 'Correct!'
-    if guess &lt; secret:
-        return 'Too low'
-    return 'Too high'
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><meta name="description" content="Mini Project: Number Guessing Game - detailed beginner Python lesson with examples, practice and quiz."><title>Day 7: Mini Project: Number Guessing Game | Python in 7</title><style>:root{--bg:#080d18;--panel:#111c2e;--line:#293b56;--text:#edf5ff;--muted:#a7b8cf;--cyan:#42f5d3;--blue:#68baff;--gold:#ffd166}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 5% 0%,#12344a,transparent 40%),radial-gradient(ellipse at 100% 20%,#211c49,transparent 35%),var(--bg);color:var(--text);font:16px/1.72 system-ui,Segoe UI,Arial,sans-serif}.wrap{width:min(900px,calc(100% - 30px));margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:20px 0}.top a,.toolbar a{color:var(--cyan);text-decoration:none;font-weight:800}.muted,.top span{color:var(--muted)}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;margin:8px 0 12px}h1 span{color:var(--cyan)}.hero{padding:18px 0}.eyebrow{color:var(--cyan);font-size:.8rem;font-weight:900;letter-spacing:1.8px}.card{background:linear-gradient(145deg,#142238,#0e1727);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,24px);margin:17px 0}.card h2{margin:0 0 9px;font-size:1.25rem}.card p,.card li{color:#c8d5e5}.card pre,textarea{background:#070b13;border:1px solid #293b52;border-radius:12px;padding:15px;overflow:auto;color:#8efbe7;font:14px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;tab-size:4}.output{background:#0a1422;border:1px solid #26364b;border-radius:12px;padding:14px;color:#dce9f8;white-space:pre-wrap;font:14px/1.6 ui-monospace,Consolas,monospace}.hint{border-left:3px solid var(--cyan);padding:10px 14px;background:#0b1925;border-radius:0 10px 10px 0;color:#c9d9e9;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.objective{padding:12px;background:#0b1524;border:1px solid var(--line);border-radius:12px;color:#d4e3f2}.btn{border:0;border-radius:11px;background:linear-gradient(90deg,var(--cyan),var(--blue));padding:12px 17px;font-weight:900;color:#06121a;cursor:pointer}.btn:disabled{opacity:.55}textarea{width:100%;min-height:230px;resize:vertical;color:#dffdf7}.toolbar{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0}.quiz-item{border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}.quiz-item legend{font-weight:800;padding:0 4px}.quiz-item label{display:block;padding:7px;color:#d2deed}.feedback{color:var(--gold);font-weight:800}.small{font-size:.9rem;color:var(--muted)}.foot{text-align:center;padding:32px;color:var(--muted)}@media(max-width:560px){.top{font-size:.88rem}.card{margin:13px 0}.btn{width:100%}.top .daymark{font-size:.78rem}}</style></head><body><div class="wrap"><nav class="top"><a href="index.html">← PYTHON / 7</a><span class="daymark">DAY 7 OF 7 · 60–75 min</span></nav><header class="hero"><div class="eyebrow">🏁 BEGINNER TRACK · LESSON 7</div><h1>Day 7: <span>Mini Project: Number Guessing Game</span></h1><p class="muted">Bring together variables, input, conversion, conditions, loops and functions in a complete beginner project.</p></header><section class="card"><h2>🎯 What you will learn</h2><div class="grid"><div class="objective">✓ Plan a program as small steps.</div><div class="objective">✓ Combine loops, conditions and functions.</div><div class="objective">✓ Validate user input safely.</div><div class="objective">✓ Test and improve a complete program.</div></div><p class="small">Suggested pace: 60–75 min. Read each explanation, run the examples, then complete the practice task and quiz.</p></section><article class="card"><h2>1. Plan before coding</h2><p>A small project becomes easier when you break it into steps. Our game needs a secret number, a limited number of attempts, a way to compare guesses, and a message for each result. In this browser playground, we use a sample guess so the code can run without interactive keyboard input.</p><pre>secret_number = 7
+sample_guess = 5
+attempts_left = 3
 
-print(check_guess(5, 7))</pre><div class="output"><b>Expected output</b><pre>Too low</pre></div></article><section class="card"><h2>🧪 Try Python in your browser</h2><p class="muted">Edit the code and press Run. The first run downloads the Python runtime and may take a moment. Code runs in your browser.</p><textarea id="code" spellcheck="false">secret = 7
+print("Welcome to Number Quest!")
+print("Guess a number from 1 to 10.")
+print("Attempts:", attempts_left)</pre><div class="small"><b>Expected result</b></div><pre class="output">Welcome to Number Quest!
+Guess a number from 1 to 10.
+Attempts: 3</pre></article><article class="card"><h2>2. Compare a guess</h2><p>Compare the guess with the secret using <code>==</code>, <code>&lt;</code> and <code>&gt;</code>. Use if/elif/else so exactly one hint is selected.</p><pre>secret = 7
+guess = 5
+
+if guess == secret:
+    print("Correct!")
+elif guess &lt; secret:
+    print("Too low!")
+else:
+    print("Too high!")</pre><div class="small"><b>Expected result</b></div><pre class="output">Too low!</pre></article><article class="card"><h2>3. Put the decision in a function</h2><p>A function keeps the checking logic separate from the rest of the game. It accepts the guess and secret number, then returns a message.</p><pre>def check_guess(guess, secret):
+    if guess == secret:
+        return "Correct!"
+    elif guess &lt; secret:
+        return "Too low!"
+    else:
+        return "Too high!"
+
+print(check_guess(5, 7))
+print(check_guess(9, 7))</pre><div class="small"><b>Expected result</b></div><pre class="output">Too low!
+Too high!</pre></article><article class="card"><h2>4. Repeat with a loop</h2><p>A loop gives the player several attempts. In a real terminal program, <code>input()</code> would collect each guess. The sample below uses a list of pretend guesses so it works in this browser playground.</p><pre>secret = 7
+guesses = [3, 9, 7]
+
+for guess in guesses:
+    print("Guess:", guess)
+    if guess == secret:
+        print("You got it!")
+        break
+    elif guess &lt; secret:
+        print("Too low")
+    else:
+        print("Too high")</pre><div class="small"><b>Expected result</b></div><pre class="output">Guess: 3
+Too low
+Guess: 9
+Too high
+Guess: 7
+You got it!</pre></article><article class="card"><h2>5. Complete terminal version</h2><p>Here is a version to run in a local Python terminal. Unlike the browser playground, a terminal can wait for keyboard input. The <code>try/except</code> block prevents non-numeric input from crashing the game.</p><pre>secret = 7
 attempts = 3
-print('Guess the number from 1 to 10')</textarea><p><button class="btn" id="run">▶ Run code</button> <span class="muted" id="status">Python loads when you run code.</span></p><pre id="output" class="output">Output appears here.</pre></section><section class="card"><h2>🎯 Your coding challenge</h2><p>Build a number challenge: ask for a guess, convert it to int, compare it with a secret number and print a hint. Bonus: allow three attempts with a loop.</p><p class="muted">Try solving it in the playground above or in Python on your computer.</p></section><section class="card"><h2>🧠 Quick knowledge check</h2><p class="muted">Answer all three questions. You need at least 2 correct to pass.</p><fieldset><legend>1. Which converts typed text to an integer?</legend><label><input type="radio" name="q0" value="a"> int()</label><label><input type="radio" name="q0" value="b"> input()</label><label><input type="radio" name="q0" value="c"> print()</label></fieldset><fieldset><legend>2. Which structure repeats guesses?</legend><label><input type="radio" name="q1" value="a"> if</label><label><input type="radio" name="q1" value="b"> for or while loop</label><label><input type="radio" name="q1" value="c"> return</label></fieldset><fieldset><legend>3. Why use a function?</legend><label><input type="radio" name="q2" value="a"> To colour text</label><label><input type="radio" name="q2" value="b"> To reuse and organize code</label><label><input type="radio" name="q2" value="c"> To remove variables</label></fieldset><button class="btn" id="check">Check my answers</button><p id="feedback" class="feedback" aria-live="polite"></p><button class="btn" id="complete" style="display:none">✅ Complete Day 7</button></section><div class="toolbar"><a href="index.html">Back to course</a></div><footer class="foot">Keep experimenting. Errors are part of learning. 🚀</footer></div><script>const answers=["a","b","b"];document.getElementById("check").onclick=function(){let score=0;answers.forEach((a,i)=>{let v=document.querySelector('input[name="q'+i+'"]:checked');if(v&&v.value===a)score++});document.getElementById("feedback").textContent="You scored "+score+"/3. "+(score>=2?"Great work! Lesson passed.":"Review the examples and try again.");document.getElementById("complete").style.display=score>=2?"inline-block":"none"};document.getElementById("complete").onclick=function(){localStorage.setItem("completed7","yes");let today=new Date().toISOString().slice(0,10),prev=localStorage.getItem("py7_last_date"),streak=Number(localStorage.getItem("py7_streak")||0);if(prev!==today){let yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);streak=prev===yesterday?streak+1:1;localStorage.setItem("py7_streak",streak);localStorage.setItem("py7_last_date",today)}alert("Day 7 completed! +100 XP. Progress saved on this device.");location.href="index.html"};let pyPromise;document.getElementById("run").onclick=async function(){let b=this,o=document.getElementById("output"),s=document.getElementById("status");b.disabled=true;try{if(!pyPromise){s.textContent="Loading Python runtime…";pyPromise=loadPyodide()}let py=await pyPromise,log="";py.setStdout({batched:x=>log+=x+"\n"});py.setStderr({batched:x=>log+=x+"\n"});await py.runPythonAsync(document.getElementById("code").value);o.textContent=log.trimEnd()||"(No output)";s.textContent="Finished successfully."}catch(e){o.textContent=String(e);s.textContent="Check the error and try again."}finally{b.disabled=false}};</script><script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script></body></html>
+
+print("Guess a number from 1 to 10")
+while attempts &gt; 0:
+    try:
+        guess = int(input("Your guess: "))
+    except ValueError:
+        print("Please enter a whole number.")
+        continue
+    if guess == secret:
+        print("You win!")
+        break
+    elif guess &lt; secret:
+        print("Too low!")
+    else:
+        print("Too high!")
+    attempts -= 1
+else:
+    print("No attempts left. The number was", secret)</pre><div class="small"><b>Expected result</b></div><pre class="output">Example session:
+Guess a number from 1 to 10
+Your guess: 5
+Too low!</pre></article><section class="card"><h2>🧪 Browser Python playground</h2><p class="muted">Edit the starter code and press Run. Python runs in your browser using Pyodide. The first run may take a little time to download the runtime. This playground captures printed output; it does not provide an interactive terminal for input().</p><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">def check_guess(guess, secret):
+    if guess == secret:
+        return "Correct!"
+    if guess &lt; secret:
+        return "Too low!"
+    return "Too high!"
+
+secret = 7
+guesses = [2, 9, 7]
+
+for guess in guesses:
+    print("Your guess:", guess)
+    result = check_guess(guess, secret)
+    print(result)
+    if result == "Correct!":
+        break</textarea><p><button class="btn" id="run">▶ Run Python</button></p><p class="small" id="status" aria-live="polite">Ready when you are.</p><pre class="output" id="output">Your program's output will appear here.</pre></section><section class="card"><h2>🧠 Practice challenge</h2><p>Build your own Number Quest. Add a score, change the secret number, allow five attempts, and print how many attempts remain. Try the sample-list version in the browser, then try the input()-based terminal version on your computer.</p><div class="hint">Try it yourself before looking back at the examples. Change values, predict the output, and run the code to check your thinking.</div></section><section class="card"><h2>📝 Knowledge check</h2><p class="muted">Answer all five questions. You need at least 4 correct to pass. You can retry as many times as you need.</p><fieldset class="quiz-item"><legend>1. Which converts typed numeric text to an integer?</legend><label><input type="radio" name="q0" value="0"> int()</label><label><input type="radio" name="q0" value="1"> input()</label><label><input type="radio" name="q0" value="2"> print()</label></fieldset><fieldset class="quiz-item"><legend>2. Which structure repeats guesses?</legend><label><input type="radio" name="q1" value="0"> if</label><label><input type="radio" name="q1" value="1"> for or while loop</label><label><input type="radio" name="q1" value="2"> return</label></fieldset><fieldset class="quiz-item"><legend>3. Why use a function in the project?</legend><label><input type="radio" name="q2" value="0"> To organize and reuse logic</label><label><input type="radio" name="q2" value="1"> To colour the output</label><label><input type="radio" name="q2" value="2"> To remove variables</label></fieldset><fieldset class="quiz-item"><legend>4. What does break do in the guessing loop?</legend><label><input type="radio" name="q3" value="0"> Ends the loop</label><label><input type="radio" name="q3" value="1"> Adds an attempt</label><label><input type="radio" name="q3" value="2"> Changes the secret</label></fieldset><fieldset class="quiz-item"><legend>5. Why use try/except around int(input())?</legend><label><input type="radio" name="q4" value="0"> To handle invalid numeric input</label><label><input type="radio" name="q4" value="1"> To make the game faster</label><label><input type="radio" name="q4" value="2"> To create a loop</label></fieldset><button class="btn" id="check">Check answers</button><p id="feedback" class="feedback" aria-live="polite"></p><button class="btn" id="complete" style="display:none">✅ Complete Day 7 · Earn 100 XP</button></section><div class="toolbar"><a href="index.html">← Course home</a><a href="index.html">Course complete →</a></div><footer class="foot">One concept at a time. Keep experimenting. 🚀</footer></div><script>
+const answers=[0,1,0,0,0];
+document.getElementById("check").onclick=()=>{let score=0,unanswered=0;answers.forEach((a,i)=>{const v=document.querySelector('input[name="q'+i+'"]:checked');if(!v)unanswered++;else if(Number(v.value)===a)score++;});const passed=score>=4;document.getElementById("feedback").textContent="Score: "+score+"/5. "+(unanswered?" Answer every question. ": "")+(passed?"Excellent — lesson passed!":"Review the lesson and try again.");document.getElementById("complete").style.display=passed?"inline-block":"none";};
+document.getElementById("complete").onclick=()=>{localStorage.setItem("completed7","yes");const today=new Date().toISOString().slice(0,10),prev=localStorage.getItem("py7_last_date");let streak=Number(localStorage.getItem("py7_streak")||0);if(prev!==today){const y=new Date(Date.now()-86400000).toISOString().slice(0,10);streak=prev===y?streak+1:1;localStorage.setItem("py7_streak",String(streak));localStorage.setItem("py7_last_date",today);}alert("Day 7 completed! +100 XP. Your progress is saved on this device.");location.href="index.html";};
+let pyPromise;
+document.getElementById("run").onclick=async function(){const b=this,o=document.getElementById("output"),s=document.getElementById("status");b.disabled=true;s.textContent="Loading Python…";try{if(!pyPromise)pyPromise=loadPyodide();const py=await pyPromise;let log="";py.setStdout({batched:x=>log+=x+"\n"});py.setStderr({batched:x=>log+=x+"\n"});await py.runPythonAsync(document.getElementById("code").value);o.textContent=log.trimEnd()||"(Program finished with no printed output)";s.textContent="Run completed successfully.";}catch(e){o.textContent=String(e);s.textContent="Python reported an error. Read the message above and check your code.";}finally{b.disabled=false;}};
+</script><script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script></body></html>
